@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://aadedolapo.github.io/Adedolapo/sitemap.xml
