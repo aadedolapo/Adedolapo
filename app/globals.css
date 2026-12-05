@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+/* Design tokens: docs/DESIGN-SYSTEM.md §2 ("Specimen Paper", owner-approved 2026-12-05).
+   Paper tokens style the page; the dark tokens (obsidian, ice, silver, mint, line) stay for
+   the neuron card, which is the one dark surface. */
+@theme {
+  --color-paper: #edefea;
+  --color-card: #ffffff;
+  --color-ink: #111714;
+  --color-muted: #56605a;
+  --color-rule: rgb(17 23 20 / 0.14);
+  --color-cobalt: #2e5bff;
+  --color-amber: #ffb020;
+  --color-leaf: #14b88a;
+  --color-dark: #0c1512;
+
+  --color-obsidian: #080b10;
+  --color-graphite: #151c24;
+  --color-mint: #a7f3d0;
+  --color-ice: #e8eef2;
+  --color-silver: #8996a2;
+  --color-line: rgb(232 238 242 / 0.12);
+  --color-line-strong: rgb(232 238 242 / 0.24);
+  --color-todo: #b45309;
+
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+}
+
+:root {
+  --nav-h: 4.75rem; /* 76px */
+  --gutter: clamp(1rem, 5.5vw, 6.5rem);
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section-y {
+    padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  }
+
+  /* Fluid type scale: Bricolage Grotesque for display, Geist for text. */
+  .t-display {
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 1.4rem + 6.4vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 5.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+  .t-lead {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+  .t-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .measure {
+    max-width: 62ch;
+  }
+
+  /* Outlined card with a hard offset shadow: the signature surface. */
+  .ink-card {
+    background: var(--color-card);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 1.5rem;
+    box-shadow: 5px 5px 0 var(--color-ink);
+  }
+  .ink-card-hover {
+    transition: transform 160ms var(--ease-calm), box-shadow 160ms var(--ease-calm);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .ink-card-hover:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 var(--color-ink);
+    }
+  }
+
+  /* Small outlined pill: eyebrows, badges. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 999px;
+    background: var(--color-card);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1.5px;
+    transition: text-decoration-color 200ms var(--ease-calm), color 200ms var(--ease-calm);
+  }
+  .link:hover {
+    color: var(--color-cobalt);
+    text-decoration-color: currentColor;
+  }
+
+  }
+
+/* ---------- Specimen plate (hero figure) — DESIGN-SYSTEM §8 ---------- */
+
+/* Static SVG layers: one per state, crossfaded by [data-state]. */
+.plate-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-calm);
+}
+.plate[data-state="a"] .plate-layer[data-for="a"],
+.plate[data-state="b"] .plate-layer[data-for="b"],
+.plate[data-state="c"] .plate-layer[data-for="c"] {
+  opacity: 1;
+}
+/* Once the live render is up, the static plate steps aside. */
+.plate[data-canvas="ready"] .plate-layer[data-for] {
+  opacity: 0;
+}
+.plate-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-calm);
+}
+.plate[data-canvas="ready"] .plate-canvas {
+  opacity: 1;
+}
+
+/* Per-state text (annotations, caption) */
+.plate [data-when] {
+  display: none;
+}
+.plate[data-state="a"] [data-when="a"],
+.plate[data-state="b"] [data-when="b"],
+.plate[data-state="c"] [data-when="c"] {
+  display: inline;
+}
+.plate [data-canvas-when] {
+  display: none;
+}
+.plate[data-canvas="loading"] [data-canvas-when="loading"],
+.plate[data-canvas="ready"] [data-canvas-when="ready"],
+.plate[data-canvas="static"] [data-canvas-when="static"] {
+  display: inline;
+}
+
+/* Live annotations follow 3D anchor points; positioned from the render loop. */
+.plate-annos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-calm);
+}
+.plate[data-canvas="ready"] .plate-annos {
+  opacity: 1;
+}
+.anno {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.anno-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: -3.5px;
+  top: -3.5px;
+  border: 1px solid var(--color-mint);
+  border-radius: 999px;
+}
+.anno-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 72px;
+  height: 44px;
+  overflow: visible;
+}
+.anno-text {
+  position: absolute;
+  bottom: 44px;
+  left: 76px;
+  white-space: nowrap;
+  transform: translateY(50%);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ice);
+  /* dark halo so labels stay legible over branches */
+  text-shadow: 0 0 3px var(--color-obsidian), 0 0 6px var(--color-obsidian), 0 0 10px var(--color-obsidian);
+}
+.anno[data-side="left"] .anno-line {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.anno[data-side="left"] .anno-text {
+  left: auto;
+  right: 76px;
+}
+
+/* Caption progress: --plate-progress runs 0..2 */
+.plate-meter {
+  --p: calc(var(--plate-progress, 0) / 2);
+}
+.plate-meter-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--p));
+  transition: transform 900ms var(--ease-calm);
+}
+.plate-stop {
+  background: var(--color-obsidian);
+  border-color: var(--color-silver);
+  transition: background-color 300ms var(--ease-calm), border-color 300ms var(--ease-calm);
+}
+.plate[data-state="a"] .plate-stop[data-stop="a"],
+.plate[data-state="b"] .plate-stop:is([data-stop="a"], [data-stop="b"]),
+.plate[data-state="c"] .plate-stop {
+  background: var(--color-mint);
+  border-color: var(--color-mint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-layer,
+  .plate-canvas,
+  .plate-annos {
+    transition-duration: 250ms;
+  }
+  .plate-meter-fill {
+    transition: none;
+  }
+}
+
+/* Annotation labels are off since 2026-12-05 (owner review: too cryptic for most visitors). */
+.plate-svg-anno {
+  display: none;
+}
