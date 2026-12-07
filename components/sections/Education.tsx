@@ -1,9 +1,16 @@
 import { certifications, education } from "@/content/home";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { TodoText } from "@/components/ui/Todo";
+import { isTodo } from "@/lib/todo";
 
-/** Degrees as outlined cards (newest first), then certifications. */
+/**
+ * Education as a compact list (owner chose option A, 2026-12-07): one row per qualification,
+ * modules behind a native <details> toggle, certifications as a single line of pills.
+ * Deliberately flat (no offset shadows) so the hero and Work stay the loudest sections.
+ */
 export function Education() {
+  // Only certifications with a confirmed year are shown (the AWS one is still unconfirmed).
+  const certs = certifications.filter((c) => !isTodo(c.year));
+
   return (
     <section id="education" aria-labelledby="education-title" className="section-y border-t-[1.5px] border-ink">
       <div className="shell">
@@ -12,62 +19,82 @@ export function Education() {
           Where the <span className="text-cobalt">foundations</span> came from.
         </h2>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
-          {education.map((d) => (
-            <article key={d.degree} className="ink-card flex flex-col p-7 lg:p-8">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="pill">{d.period}</span>
-                {d.award && <span className="pill bg-amber">{d.award}</span>}
-              </div>
-              <h3 className="t-h3 mt-6 text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] leading-[1.05]">{d.degree}</h3>
-              <p className="mt-2 font-medium text-cobalt">{d.org}</p>
-              <p className="text-[0.9375rem] text-muted">{d.place}</p>
-
-              <p className="mt-5 leading-relaxed text-ink/85">{d.summary}</p>
-
-              {d.dissertation && (
-                <div className="mt-5 rounded-2xl border-[1.5px] border-ink bg-paper p-4">
-                  <p className="t-label">Dissertation</p>
-                  <p className="mt-1.5 font-semibold leading-snug">{d.dissertation}</p>
-                </div>
-              )}
-
-              <div className="mt-auto pt-6">
-                <p className="t-label">Covered</p>
-                <ul aria-label={`${d.degree} topics`} className="mt-3 flex flex-wrap gap-1.5">
-                  {d.topics.map((t) => (
-                    <li
-                      key={t}
-                      className="rounded-full border border-rule bg-paper px-2.5 py-1 font-mono text-[0.6875rem] leading-none"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="ink-card mt-8 p-7 lg:p-9">
-          <h3 className="t-h3">Certifications</h3>
-          <ul className="mt-4">
-            {certifications.map((c) => (
+        <ol className="mt-12 border-t-[1.5px] border-ink">
+          {education.map((d) => {
+            const full = Boolean(d.dissertation);
+            return (
               <li
-                key={c.name}
-                className="grid gap-x-6 gap-y-1 border-t border-rule py-4 sm:grid-cols-[1fr_auto] sm:items-baseline"
+                key={d.degree}
+                className="grid gap-x-10 gap-y-2 border-b border-rule py-7 md:grid-cols-[10rem_1fr] lg:py-8"
               >
+                <p className="font-mono text-[0.8125rem] text-muted md:pt-1.5">{d.period}</p>
                 <div>
-                  <p className="font-semibold">{c.name}</p>
-                  <p className="text-[0.9375rem] text-muted">{c.issuer}</p>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <h3
+                      className={
+                        full
+                          ? "t-h3 text-[clamp(1.35rem,1.1rem+0.8vw,1.85rem)] leading-tight"
+                          : "text-[1.0625rem] font-semibold leading-snug"
+                      }
+                    >
+                      {d.degree}
+                    </h3>
+                    {d.award && <span className="pill bg-amber">{d.award}</span>}
+                  </div>
+                  <p className="mt-1 text-[0.9375rem] text-muted">
+                    <span className="font-medium text-ink">{d.org}</span> · {d.place}
+                  </p>
+
+                  {d.dissertation && (
+                    <p className="measure mt-4 leading-relaxed text-ink/85">
+                      <span className="t-label mr-2 normal-case tracking-normal">Dissertation</span>
+                      {d.dissertation}
+                    </p>
+                  )}
+
+                  {full && d.topics.length > 0 && (
+                    <details className="group mt-4">
+                      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-[0.9375rem] font-semibold text-cobalt [&::-webkit-details-marker]:hidden">
+                        <span aria-hidden="true" className="transition-transform group-open:rotate-90">
+                          ▸
+                        </span>
+                        <span className="group-open:hidden">Show modules</span>
+                        <span className="hidden group-open:inline">Hide modules</span>
+                      </summary>
+                      <ul aria-label={`${d.degree} modules`} className="mt-3 flex flex-wrap gap-1.5">
+                        {d.topics.map((t) => (
+                          <li
+                            key={t}
+                            className="rounded-full border border-rule bg-card px-2.5 py-1 font-mono text-[0.6875rem] leading-none"
+                          >
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </div>
-                <p className="t-label normal-case tracking-normal">
-                  <TodoText value={c.year} />
-                </p>
               </li>
-            ))}
-          </ul>
-        </div>
+            );
+          })}
+        </ol>
+
+        {certs.length > 0 && (
+          <div className="mt-8 grid gap-x-10 gap-y-3 md:grid-cols-[10rem_1fr]">
+            <h3 className="font-mono text-[0.8125rem] text-muted md:pt-1.5">Certifications</h3>
+            <ul className="flex flex-wrap gap-2">
+              {certs.map((c) => (
+                <li key={c.name} className="rounded-full border border-rule bg-card px-3 py-1.5 text-[0.875rem] leading-snug">
+                  <span className="font-semibold">{c.name}</span>
+                  <span className="text-muted">
+                    {" "}
+                    · {c.issuer} · {String(c.year)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );
