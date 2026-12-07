@@ -20,6 +20,11 @@ export function SiteFooter() {
               GitHub<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
+          <li>
+            <a className="link" href={profile.medium} target="_blank" rel="noopener noreferrer">
+              Medium<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
           {!isTodo(profile.linkedin) && (
             <li>
               <a className="link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">

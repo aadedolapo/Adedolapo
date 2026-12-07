@@ -9,6 +9,7 @@ export const profile = {
   email: "kingsleyadebo@gmail.com",
   github: "https://github.com/aadedolapo",
   linkedin: "https://www.linkedin.com/in/dolapoadebo/" as Maybe<string>, // owner 2026-11-30
+  medium: "https://medium.com/@theadedolapo", // owner 2026-12-07
   // No public CV download (owner, 2026-12-05): "available on request" via email instead.
 } as const;
 
