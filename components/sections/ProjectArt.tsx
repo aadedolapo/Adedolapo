@@ -6,7 +6,7 @@
 const W = 320;
 const H = 180;
 
-function Cells() {
+export function Cells() {
   const cells: [number, number, number][] = [
     [60, 60, 26], [120, 95, 30], [190, 55, 24], [250, 110, 32], [95, 145, 22], [175, 140, 26], [275, 45, 20],
   ];

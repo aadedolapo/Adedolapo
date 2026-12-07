@@ -314,3 +314,15 @@ body {
 .plate-svg-anno {
   display: none;
 }
+
+/* Confidential project card: the blurred cells gently "breathe" while the card is hovered. */
+@keyframes frost-breathe {
+  0%, 100% { filter: blur(7px); }
+  50% { filter: blur(4px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-demo-card]:hover .frost-art,
+  [data-demo-card]:focus-within .frost-art {
+    animation: frost-breathe 3.2s ease-in-out infinite;
+  }
+}

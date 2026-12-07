@@ -46,10 +46,24 @@ export const about = {
     "Spending time with friends",
     "Board games",
     "Video games",
+    "Watching anime",
     "Building side projects",
   ] as readonly Maybe<string>[],
   /** Personal builds (not work). Owner: "they can be found on my GitHub". */
   sideProjects: pick("Clippers", "Bible study chatbot", "Google Calendar manager") as Maybe<readonly SideProject[]>,
+  /**
+   * Recent writing on Medium (owner, 2026-12-07: show the latest; Part 2 is planned).
+   * Add new posts to the top. Summaries paraphrase each article's own introduction.
+   */
+  writing: [
+    {
+      title: "Building an Interactive Car Price Prediction App with Python and Gradio (Part 1)",
+      date: "Apr 2025",
+      href: "https://medium.com/@theadedolapo/building-an-interactive-car-price-prediction-app-with-python-and-gradio-part-1-5455842aed9c",
+      summary:
+        "A walkthrough of a web app that predicts used-car prices from details like brand, model, fuel type and mileage, from the prediction logic to an interactive Gradio interface.",
+    },
+  ] as readonly { title: string; date: string; href: string; summary: string }[],
   /** Homepage About section: a big one-line headline and a short professional story. */
   // DRAFT COPY (2026-12-05): written from facts already confirmed on the site; employer left
   // unnamed on purpose so this survives a job change. Owner to approve or reword.

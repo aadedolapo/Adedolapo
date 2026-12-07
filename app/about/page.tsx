@@ -9,7 +9,7 @@ import { asset } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${profile.name}: background, interests outside work and side projects.`,
+  description: `About ${profile.name}: background, interests outside work, side projects and writing.`,
   alternates: { canonical: "./" },
 };
 
@@ -106,6 +106,38 @@ export default function AboutPage() {
               </ButtonLink>
             </div>
           </section>
+
+          {about.writing.length > 0 && (
+            <section aria-labelledby="writing-title" className="ink-card mt-14 p-7 lg:p-9">
+              <h2 id="writing-title" className="t-h3">
+                Recent writing
+              </h2>
+              <ul className="mt-6 space-y-5">
+                {about.writing.map((w) => (
+                  <li key={w.href} className="rounded-2xl border-[1.5px] border-ink bg-paper p-6">
+                    <p className="t-label normal-case tracking-normal">Medium · {w.date}</p>
+                    <h3 className="mt-2 text-[1.125rem] font-semibold leading-snug">
+                      <a className="link" href={w.href} target="_blank" rel="noopener noreferrer">
+                        {w.title}
+                        <span aria-hidden="true"> ↗</span>
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </h3>
+                    <p className="measure mt-3 text-muted">{w.summary}</p>
+                  </li>
+                ))}
+              </ul>
+              <a
+                className="link mt-6 inline-block text-[0.9375rem] font-semibold"
+                href={profile.medium}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                More on Medium<span aria-hidden="true"> ↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </section>
+          )}
 
           <div className="mt-16 flex flex-wrap gap-3">
             <ButtonLink href="/#work">Selected work</ButtonLink>
