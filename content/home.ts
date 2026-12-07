@@ -1,4 +1,5 @@
 import { todo, type Maybe } from "@/lib/todo";
+import type { Demo } from "@/components/work/DemoVideo";
 
 /**
  * Homepage content. Facts come from docs/PORTFOLIO-BRIEF.docx §2.3 and the public
@@ -25,24 +26,25 @@ export const disciplines: {
 }[] = [
   {
     state: "a",
-    title: "Scientific research",
+    title: "Complex, real-world data",
     figure: "Biological",
-    body: "Biomedical image analysis on volumetric microscopy and imaging data, including SBF-SEM, micro-CT and HiP-CT. Segmenting biological structures, then measuring them: vessel volume, branch counts and structural density.",
+    // DRAFT COPY (2026-12-06): commercial framing; the science is the example, not the headline.
+    body: "Large, noisy datasets where getting it wrong is costly. Today that means 3D biomedical imaging: understanding the data first, then segmenting it and turning it into measurements people can act on.",
     tools: ["Volume EM", "Micro-CT", "HiP-CT", "Skeletonisation", "Quantitative analysis"],
   },
   {
     state: "b",
-    title: "Machine learning",
+    title: "Machine learning that’s measured honestly",
     figure: "Computational",
-    body: "Deep learning for segmentation in PyTorch and PyTorch Lightning with MONAI, including custom 2.5D U-Net workflows, transfer learning and systematic model experimentation.",
+    body: "From classical ML with XGBoost and scikit-learn to deep learning in PyTorch, with the right metric, a fair baseline and systematic experiments behind every model.",
     tools: ["PyTorch", "PyTorch Lightning", "MONAI", "2.5D U-Net", "scikit-learn", "XGBoost"],
   },
   {
     state: "c",
-    title: "Software engineering",
+    title: "From notebook to production",
     figure: "Engineering",
-    body: "Research software and the infrastructure under it: distributed, mixed-precision training on multi-GPU HPC, reproducible pipelines, and models served through APIs and containers.",
-    tools: ["HPC", "Slurm", "DDP", "FastAPI", "Docker", "Linux"],
+    body: "Models served through APIs and containers, tracked with MLflow, deployed on AWS, and training scaled out across multi-GPU HPC with reproducible pipelines.",
+    tools: ["HPC", "Slurm", "Mixed precision", "FastAPI", "Docker", "Linux"],
   },
 ];
 
@@ -56,49 +58,14 @@ export type Project = {
   repo?: string;
   /** Confidential (e.g. patent pending): no stack, no case-study link. */
   private?: boolean;
+  /** A real screen recording of the project, shown instead of the illustration. */
+  demo?: Demo;
 };
 
 // DRAFT COPY (2026-11-30): written qualitatively from the brief and the owner's CV, with no
 // figures, for the owner to correct. Numbers return only via CONTENT-INVENTORY §3.
 export const selectedWork: Project[] = [
-  {
-    slug: "cell-detection",
-    title: "Automated cell detection in microscopy",
-    discipline: "Scientific ML",
-    context: "Rosalind Franklin Institute · industry collaboration",
-    // Patent filing in progress (owner, 2026-12-05): no method, architecture or tooling details.
-    summary:
-      "Computer vision for automated cell analysis in microscopy images, built with an industry partner. A patent application is in progress, so the details are private for now.",
-    stack: [],
-    private: true,
-  },
-  {
-    slug: "volume-segmantics",
-    title: "Volume-Segmantics: open-source 3D segmentation",
-    discipline: "Open source",
-    context: "Contributor · since 2025",
-    summary:
-      "Contributing to an open-source PyTorch library for segmenting volumetric microscopy data, used through its command line and Python API. My work includes supporting the package migration and integrating Optuna for configurable hyperparameter search over model and training settings.",
-    stack: ["PyTorch", "Optuna", "CLI", "Python API"],
-  },
-  {
-    slug: "distributed-training",
-    title: "Distributed training on HPC",
-    discipline: "HPC",
-    context: "Rosalind Franklin Institute · Manchester Metropolitan University",
-    summary:
-      "Running segmentation training at scale on HPC systems including Isambard-AI, Baskerville and ARCHER2, with distributed data parallelism and mixed precision, and finding where the time actually goes.",
-    stack: ["DDP", "Mixed precision", "Slurm", "NCCL", "Isambard-AI", "Baskerville", "ARCHER2"],
-  },
-  {
-    slug: "volume-em-analysis",
-    title: "Quantitative analysis of volume EM",
-    discipline: "Teaching",
-    context: "EMBO practical course · 2026",
-    summary:
-      "Teaching researchers to use their segmentations to answer scientific questions and quantify the results. Reproducible Jupyter notebooks for segmented volume electron microscopy data, covering skeletonisation, pore and throat network analysis, and surface area and volume, taught at an EMBO practical course on AI-assisted volume EM analysis.",
-    stack: ["Python", "Jupyter", "Skeletonisation", "Pore networks"],
-  },
+  // Order (owner, 2026-12-06): commercially legible work first, patent-pending last.
   {
     slug: "fraud-detection",
     title: "Fraud detection system",
@@ -108,6 +75,13 @@ export const selectedWork: Project[] = [
       "An XGBoost classifier for card transactions, built on behavioural features such as spend in the last 30 minutes and amount relative to a user’s average, served in real time through FastAPI with a web UI and Docker.",
     stack: ["XGBoost", "scikit-learn", "FastAPI", "Docker"],
     repo: "https://github.com/aadedolapo/Fraud-detection",
+    // Recorded 2026-12-06 from the repo's Docker build running locally, with two made-up transactions.
+    demo: {
+      src: "work/fraud-demo.mp4",
+      poster: "work/fraud-demo-poster.jpg",
+      alt: "Screen recording of the fraud detection web app: a small grocery purchase is scored as legitimate, then a large online purchase far from home is flagged as fraud.",
+      caption: "Recorded running locally in Docker, with sample inputs. Not a live service.",
+    },
   },
   {
     slug: "bible-study-rag",
@@ -118,6 +92,70 @@ export const selectedWork: Project[] = [
       "A retrieval-augmented chatbot over the World English Bible: document ingestion, chunking, embeddings, dense retrieval and LLM-generated answers for scripture questions and thematic study.",
     stack: ["LangChain", "Embeddings", "Vector store", "Python"],
     repo: "https://github.com/aadedolapo/bible-study-chatbot",
+    // Recorded 2026-12-06 in Jupyter on the owner's Mac, using the repo's own classes and vector store.
+    demo: {
+      src: "work/bible-demo.mp4",
+      poster: "work/bible-demo-poster.jpg",
+      alt: "Screen recording of the retrieval notebook: Genesis 1:1 and John 3:16 are looked up by reference, then a semantic search for the first mention of Elijah returns five related verses with similarity scores.",
+      label: "Retrieval demo",
+      caption: "Recorded in a Jupyter notebook, showing retrieval only. The LLM answer step is not shown.",
+    },
+  },
+  {
+    slug: "distributed-training",
+    title: "Multi-GPU training on HPC",
+    discipline: "HPC",
+    context: "Rosalind Franklin Institute · Manchester Metropolitan University",
+    summary:
+      "Taking training I develop locally onto GPU supercomputers: writing Slurm job scripts to run multi-GPU, mixed-precision training on Isambard-AI and Baskerville at work, after first using ARCHER2 for MSc coursework.",
+    stack: ["Slurm", "Multi-GPU", "Mixed precision", "PyTorch", "Isambard-AI", "Baskerville", "ARCHER2"],
+  },
+  {
+    slug: "volume-segmantics",
+    title: "Volume-Segmantics: open-source 3D segmentation",
+    discipline: "Open source",
+    context: "Contributor · since 2025",
+    summary:
+      "Contributing to an open-source PyTorch library for segmenting volumetric microscopy data, used through its command line and Python API. My work includes supporting the package migration and integrating Optuna for configurable hyperparameter search over model and training settings.",
+    stack: ["PyTorch", "Optuna", "CLI", "Python API"],
+    repo: "https://github.com/rosalindfranklininstitute/volume-segmantics",
+    // Screenshots of the public upstream repo and the owner's merged PR #35, taken 2026-12-07.
+    demo: {
+      src: "work/volseg-demo.mp4",
+      poster: "work/volseg-demo-poster.jpg",
+      alt: "Screenshots of the Volume-Segmantics repository on GitHub, then pull request 35, “Hyperparameter optimization using Optuna”, by aadedolapo, marked as merged.",
+      label: "On GitHub",
+      caption: "The public Volume-Segmantics repository, and my merged pull request adding Optuna hyperparameter search (#35).",
+    },
+  },
+  {
+    slug: "volume-em-analysis",
+    title: "Quantitative analysis of volume EM",
+    discipline: "Teaching",
+    context: "EMBO practical course · Sep 2026",
+    summary:
+      "Teaching researchers to use their segmentations to answer scientific questions and quantify the results. Reproducible Jupyter notebooks for segmented volume electron microscopy data, covering skeletonisation, pore and throat network analysis, and surface area and volume, taught at an EMBO practical course on advanced volume EM analysis.",
+    stack: ["Python", "Jupyter", "Skeletonisation", "Pore networks"],
+    // Public course page (owner confirmed it is their course, 2026-12-07). Screenshots taken that day;
+    // the speaker frame is cropped to the owner's own tile, so no other speakers appear.
+    demo: {
+      src: "work/embo-demo.mp4",
+      poster: "work/embo-demo-poster.jpg",
+      alt: "Screenshots of the public EMBO course page, “Advanced analysis and processing of volume electron microscopy data”, 20 to 26 September 2026 in České Budějovice, then Dolapo Adebo’s entry in its speaker list.",
+      label: "On EMBO",
+      caption: "The public course page, and my entry in its speaker list.",
+    },
+  },
+  {
+    slug: "cell-detection",
+    title: "Automated cell detection in microscopy",
+    discipline: "Scientific ML",
+    context: "Rosalind Franklin Institute · industry collaboration",
+    // Patent filing in progress (owner, 2026-12-05): no method, architecture or tooling details.
+    summary:
+      "Computer vision for automated cell analysis in microscopy images, built with an industry partner. A patent application is in progress, so the details are private for now.",
+    stack: [],
+    private: true,
   },
 ];
 
@@ -142,7 +180,7 @@ export const outcomes: Outcome[] = [
   },
   {
     title: "Segmentation at HPC scale",
-    body: "Running large batches of segmentation experiments on a multi-GPU node with distributed data parallelism and mixed precision.",
+    body: "Running large batches of segmentation experiments on a multi-GPU node with mixed precision.",
   },
   {
     title: "Teaching volume EM analysis",
@@ -154,7 +192,7 @@ export const contact = {
   label: "Contact",
   heading: "Working on hard data, or the systems around it?",
   // DRAFT COPY
-  body: "I’m happy to talk about research software, scientific ML and applied AI roles or collaborations. Email is the quickest way to reach me.",
+  body: "I’m happy to talk about data science, machine learning and applied AI roles or collaborations. Email is the quickest way to reach me.",
 };
 
 export type ExperienceEntry = {
@@ -200,9 +238,9 @@ export const experience: ExperienceEntry[] = [
     tags: ["PyTorch", "Optuna", "CLI", "Python API"],
   },
   {
-    period: "Oct 2026",
+    period: "Sep 2026",
     title: "Instructor",
-    org: "EMBO Practical Course on AI-assisted Volume EM Analysis",
+    org: "EMBO Practical Course: Advanced analysis and processing of volume electron microscopy data",
     kind: "teaching",
     points: [
       "Developed teaching material and reproducible Jupyter notebooks for quantitative analysis of segmented volume EM data: skeletonisation, pore and throat network analysis, and surface area and volume.",

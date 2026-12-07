@@ -46,6 +46,7 @@ export const about = {
     "Spending time with friends",
     "Board games",
     "Video games",
+    "Watching anime",
     "Building side projects",
   ] as readonly Maybe<string>[],
   /** Personal builds (not work). Owner: "they can be found on my GitHub". */

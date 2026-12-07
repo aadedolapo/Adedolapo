@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { caseStudies, caseStudyBySlug } from "@/content/caseStudies";
 import { profile } from "@/content/profile";
 import { FlowDiagram } from "@/components/work/FlowDiagram";
-import { ProjectArt } from "@/components/sections/ProjectArt";
+import { WorkMedia, workMediaCaption } from "@/components/work/WorkMedia";
 import { selectedWork } from "@/content/home";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -36,7 +36,8 @@ const SECTIONS = [
 ] as const;
 
 /** A section that disappears in production while its content is still owner-pending. */
-function Block({ id, label, value }: { id: string; label: string; value: Maybe<string> | Maybe<string[]> }) {
+function Block({ id, label, value }: { id: string; label: string; value: Maybe<string> | Maybe<string[]> | null }) {
+  if (value === null) return null;
   if (isTodo(value) && process.env.NODE_ENV === "production" && process.env.STRICT_CONTENT !== "1") return null;
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28 border-t border-rule pt-8">
@@ -70,6 +71,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const c = caseStudyBySlug(slug);
   if (!c) notFound();
   const index = selectedWork.findIndex((p) => p.slug === slug);
+  const project = index < 0 ? undefined : selectedWork[index];
+  const caption = workMediaCaption(project, c.slug);
 
   const values: Record<(typeof SECTIONS)[number]["id"], Maybe<string> | Maybe<string[]> | null> = {
     problem: c.problem,
@@ -82,7 +85,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     lessons: c.lessons,
   };
   const shown = SECTIONS.filter(
-    (s) => s.id === "architecture" || !isTodo(values[s.id]) || process.env.NODE_ENV !== "production",
+    (s) =>
+      s.id === "architecture" ||
+      (values[s.id] !== null && (!isTodo(values[s.id]) || process.env.NODE_ENV !== "production")),
   );
 
   return (
@@ -95,9 +100,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="t-lead measure mt-6">{c.summary}</p>
         </div>
         <div className="lg:col-span-5">
-          <div className="ink-card p-2.5 lg:rotate-1">
-            <ProjectArt slug={c.slug} index={index < 0 ? 0 : index} />
-          </div>
+          <figure className="ink-card p-2.5 lg:rotate-1">
+            <WorkMedia project={project} slug={c.slug} index={index < 0 ? 0 : index} mode="auto" />
+            {caption && (
+              <figcaption className="px-1.5 pt-2.5 pb-1 text-[0.8125rem] leading-snug text-muted">{caption}</figcaption>
+            )}
+          </figure>
         </div>
       </div>
 
