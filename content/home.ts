@@ -289,7 +289,7 @@ export type EducationEntry = {
   place: string;
   /** What the course covered, from the owner's description (2026-12-05). */
   summary: string;
-  /** Main topics, in the owner's words (not official module titles). */
+  /** Module titles, as given by the owner (2026-12-07). */
   topics: readonly string[];
   dissertation?: string;
 };
@@ -305,12 +305,13 @@ export const education: EducationEntry[] = [
     summary:
       "The principles of data science end to end: from data management and governance, through computational mathematics and statistics, to machine learning, advanced machine learning and deep learning.",
     topics: [
-      "Machine learning",
-      "Advanced machine learning",
-      "Deep learning",
-      "Data management & governance",
-      "Computational maths & statistics",
-      "Algorithms & data structures",
+      "Principles of Data Science",
+      "Machine Learning Concepts",
+      "Advanced Machine Learning",
+      "Data Management & Governance",
+      "Computational Mathematics & Statistical Analysis",
+      "Deep Learning",
+      "Algorithms & Data Structures",
     ],
     dissertation: "Spotting macro and micro facial expressions in video sequences",
   },
@@ -321,7 +322,13 @@ export const education: EducationEntry[] = [
     place: "Lagos, Nigeria",
     summary:
       "The quantitative foundation under my work: probability, risk analysis and the mathematics of life insurance.",
-    topics: ["Probability", "Risk analysis", "Life insurance"],
+    topics: [
+      "Financial Mathematics",
+      "Probability & Statistics",
+      "Life & Other Contingencies",
+      "Actuarial & Business Forecasting",
+      "Survival Models",
+    ],
     dissertation: "Application of a mortality graduation model to the incidence of malaria",
   },
   {

@@ -52,10 +52,18 @@ export const about = {
   /** Personal builds (not work). Owner: "they can be found on my GitHub". */
   sideProjects: pick("Clippers", "Bible study chatbot", "Google Calendar manager") as Maybe<readonly SideProject[]>,
   /**
-   * Recent writing on Medium (owner, 2026-12-07: show the latest; Part 2 is planned).
-   * Add new posts to the top. Summaries paraphrase each article's own introduction.
+   * Recent writing on Medium. The About page now reads the live Medium feed at build time
+   * (lib/medium.ts, owner 2026-12-11); this list is only the fallback if Medium can't be reached,
+   * plus hand-written summaries that override the feed's for the same post (matched by href).
    */
   writing: [
+    {
+      title: "Building an Interactive Car Price Prediction App with Python and Gradio (Part 2)",
+      date: "Dec 2026",
+      href: "https://medium.com/@theadedolapo/building-an-interactive-car-price-prediction-app-with-python-and-gradio-part-2-146133558b7c",
+      summary:
+        "From a trained model to a web app anyone can use: turning the CatBoost car-price model from Part 1 into an interactive Gradio app.",
+    },
     {
       title: "Building an Interactive Car Price Prediction App with Python and Gradio (Part 1)",
       date: "Apr 2025",
