@@ -1,8 +1,8 @@
-:HL["/Adedolapo/_next/static/chunks/0mhmi3g053704.css","style"]
+:HL["/Adedolapo/_next/static/chunks/2ie6iw7hxaq0f.css","style"]
 :HL["/Adedolapo/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/Adedolapo/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/Adedolapo/_next/static/media/8056169c9d560660-s.p.41rroleoq1br7.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Adedolapo/_next/static/media/ccec9650a2860370-s.p.1n39pr48h_zbv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"distributed-training","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"work","h":131168,"c":"$Q2"}]]
-0:{"b":"B22RoOxNV8rDj0hTQcnbq","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"xRC1fr0dHI3ASpX28hoYF","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
