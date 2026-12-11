@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Todo, TodoText } from "@/components/ui/Todo";
 import { isTodo } from "@/lib/todo";
 import { asset } from "@/lib/site";
+import { recentWriting } from "@/lib/medium";
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const { photo } = about;
+  const writing = recentWriting();
   return (
     <section aria-labelledby="about-title" className="section-y">
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -107,13 +109,13 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {about.writing.length > 0 && (
+          {writing.length > 0 && (
             <section aria-labelledby="writing-title" className="ink-card mt-14 p-7 lg:p-9">
               <h2 id="writing-title" className="t-h3">
                 Recent writing
               </h2>
               <ul className="mt-6 space-y-5">
-                {about.writing.map((w) => (
+                {writing.map((w) => (
                   <li key={w.href} className="rounded-2xl border-[1.5px] border-ink bg-paper p-6">
                     <p className="t-label normal-case tracking-normal">Medium · {w.date}</p>
                     <h3 className="mt-2 text-[1.125rem] font-semibold leading-snug">

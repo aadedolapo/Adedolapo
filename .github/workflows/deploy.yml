@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+  # Daily rebuild so new Medium posts appear on the About page without a code change.
+  schedule:
+    - cron: "17 6 * * *"
+  # Lets you rebuild by hand from the Actions tab (e.g. right after publishing a post).
+  workflow_dispatch:
 
 permissions:
   contents: write

@@ -56,3 +56,6 @@ next-env.d.ts
 /docs/
 /CLAUDE.md
 /AGENTS.md
+
+# Medium feed saved at build time (scripts/fetch-medium.mjs)
+/.generated/
