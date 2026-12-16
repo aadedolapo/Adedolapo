@@ -1,4 +1,4 @@
 :HL["/Adedolapo/_next/static/chunks/2ie6iw7hxaq0f.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"2jaOL2wmOVereHKvX4i5A","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"sBVBkUsXI_7DcvhpmM8nQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
