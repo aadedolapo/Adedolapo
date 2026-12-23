@@ -4,4 +4,4 @@
 :HL["/Adedolapo/_next/static/media/ccec9650a2860370-s.p.1n39pr48h_zbv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"H2P3oXE31lNXHTKNLRp1U","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"uutIszCBKraPyHDoH62Sv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
